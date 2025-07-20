@@ -198,7 +198,10 @@ func (m *windowSaveFileDialog) show() (chan string, error) {
 		}, false)
 	go func() {
 		defer handlePanic()
-		files <- result.(string)
+		str, ok := result.(string)
+		if ok {
+			files <- str
+		}
 		close(files)
 	}()
 	return files, err
